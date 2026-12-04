@@ -1,0 +1,19 @@
+/* Halftone Pro · cx-halftone-pro
+   Foto ou vídeo redesenhado como retícula de impressão (pontos, quadrados, losangos ou barras),
+   com temas, respiração/deriva e lente no cursor. */
+.cx-halftone-pro {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--cx-ht-papel, var(--fundo));
+}
+.cx-halftone-pro canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cx-halftone-pro > img, .cx-halftone-pro > video { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+/* vinheta e linhas de varredura (temas de tela) */
+.cx-halftone-pro::before, .cx-halftone-pro::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.cx-halftone-pro.cx-ht-vinheta::before { background: radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / .55) 100%); }
+.cx-halftone-pro.cx-ht-varredura::after {
+  background: repeating-linear-gradient(to bottom, rgb(0 0 0 / .22) 0 1px, transparent 1px 3px);
+  mix-blend-mode: multiply;
+}

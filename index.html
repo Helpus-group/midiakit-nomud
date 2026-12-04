@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOMUD · Mídia kit 2026</title>
+<meta name="description" content="NOMUD, projeto de Techno de Thomas Dumont (São Paulo). Techno hipnótico, Hard Groove e Hard Techno, com Acid, Schranz e Bounce. Sets, vídeos, fotos e booking.">
+<meta property="og:title" content="NOMUD · Mídia kit 2026">
+<meta property="og:description" content="No mud. Just groove and impact. Techno de São Paulo: sets, vídeos, fotos e booking.">
+<meta property="og:image" content="assets/fotos/hero-pb.webp">
+<meta name="theme-color" content="#F4F3F0">
+<link rel="icon" type="image/png" href="assets/logo-preta.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/logo-preta.png">
+
+<link rel="stylesheet" href="assets/cx/grain-overlay.css">
+<link rel="stylesheet" href="assets/cx/blurred-scope.css">
+<link rel="stylesheet" href="assets/cx/character-image-reveal.css">
+<link rel="stylesheet" href="assets/cx/dithering-hover.css">
+<link rel="stylesheet" href="assets/cx/glitch-slices.css">
+<link rel="stylesheet" href="assets/cx/old-projector.css">
+<link rel="stylesheet" href="assets/cx/halftone-pro.css">
+<link rel="stylesheet" href="assets/cx/collage-spread.css">
+<link rel="stylesheet" href="assets/cx/zoom-out-image.css">
+<link rel="stylesheet" href="assets/cx/ascii-hero.css">
+<link rel="stylesheet" href="assets/cx/pixel-tear.css">
+<link rel="stylesheet" href="assets/cx/liquid-glass-button.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body class="carregando">
+
+<!-- 00 · abertura com a logo -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-logo" id="loader-logo">
+    <img class="ll-base" src="assets/logo-preta.png" alt="">
+  </div>
+  <div class="loader-rodape mono">
+    <span>NOMUD · Mídia kit 2026</span>
+    <span class="loader-barra"><i id="loader-barra"></i></span>
+    <span id="loader-num">000</span>
+  </div>
+</div>
+
+<div data-cx="grain-overlay" data-fixo="sim" data-opacidade="0.028" data-tamanho="36" data-velocidade="10" data-mistura="multiply"></div>
+
+<!-- menu (aparece depois da abertura) -->
+<nav class="menu vidro" id="menu" aria-label="Seções">
+  <a href="#topo" class="menu-logo" aria-label="Início"><img src="assets/logo-preta.png" alt="NOMUD" width="86" height="29"></a>
+  <a href="#bio">Bio</a>
+  <a href="#sets">Sets</a>
+  <a href="#videos">Vídeos</a>
+  <a href="#galeria">Galeria</a>
+  <a href="#palcos">Palcos</a>
+  <a href="#booking" class="menu-cta">Booking</a>
+</nav>
+
+<main id="topo">
+
+  <!-- 01 · abertura -->
+  <header class="hero">
+    <div class="hero-topo mono">
+      <span>(Mídia kit 2026)</span>
+      <span class="so-desk">Techno · São Paulo, BR</span>
+      <span class="so-desk">Thomas Dumont</span>
+      <a href="#booking" class="link-seta">Booking ↘</a>
+    </div>
+
+    <h1 class="hero-logo">
+      <img id="hero-logo" src="assets/logo-preta.png" alt="NOMUD" width="2172" height="724">
+    </h1>
+
+    <div class="hero-grade">
+      <div class="hero-texto">
+        <p class="mono rotulo">(00) — Projeto de Thomas Dumont</p>
+        <ul class="generos" aria-label="Gêneros">
+          <li>Techno hipnótico</li>
+          <li>Hard Groove</li>
+          <li>Hard Techno</li>
+          <li>Acid · Schranz · Bounce</li>
+        </ul>
+        <div class="hero-acoes">
+          <a href="#booking" class="btn">Fazer booking <span aria-hidden="true">↘</span></a>
+          <a href="#sets" class="btn-linha">Ouvir os sets</a>
+        </div>
+      </div>
+      <figure class="hero-foto">
+        <div data-cx="blurred-scope" data-imagem="assets/fotos/hero-pb.webp" data-alt="NOMUD com a mão sobre o rosto e óculos escuros, em preto e branco" data-desfoque="16" data-lente="190" data-aro="rgba(255,255,255,.8)"></div>
+        <figcaption class="mono legenda"><span>Fig. 01</span><span>Arraste a lente</span></figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <!-- 02 · frase destaque -->
+  <section class="frase" aria-label="No mud. Just groove and impact.">
+    <p class="mono rotulo frase-rotulo">(01) — Manifesto</p>
+    <p class="frase-linha" data-desliza="-1"><span>NO <em>MUD.</em></span></p>
+    <p class="frase-linha direita" data-desliza="1"><span>JUST GROOVE</span></p>
+    <p class="frase-linha" data-desliza="-0.6"><span>AND IMPACT.</span></p>
+  </section>
+
+  <!-- 03 · bio -->
+  <section class="secao bio" id="bio">
+    <div class="cabeca">
+      <p class="mono rotulo">(02) — Bio</p>
+      <h2 class="titulo" data-revela>Thomas Dumont,<br>São Paulo.</h2>
+    </div>
+    <div class="bio-grade">
+      <figure class="bio-foto">
+        <div data-cx="dithering-hover" data-cor="#F4F3F0" data-cor-escura="#0C0C0D" data-zona="260" data-ponto="4" data-posicao="50% 30%">
+          <img src="assets/fotos/bio.webp" alt="Retrato de NOMUD com óculos escuros e correntes">
+        </div>
+        <figcaption class="mono legenda"><span>Fig. 02</span><span>Retrato</span></figcaption>
+      </figure>
+      <div class="bio-texto">
+        <div id="release" class="release">
+          <p class="lead">NOMUD é o projeto de Techno de Thomas Dumont, DJ de São Paulo – Brasil. A relação com a música eletrônica vem desde cedo, influenciada por compilações icônicas como Summer Eletrohits e pelo contato com outros gêneros como Rock, Rap e Hip Hop. Em 2012, ao assistir ao Tomorrowland, o desejo de estar atrás dos decks ganhou forma, e em 2025 esse sonho saiu definitivamente do papel.</p>
+          <div class="colunas">
+            <p>Musicalmente, o projeto navega pelo Techno em suas vertentes mais intensas, indo do clássico Techno Hipnótico e Hard Groove ao Hard Techno, explorando Acid, Schranz e Bounce. Os sets são construídos como uma jornada: começam no groove, escalam para o extremo e mergulham no transe, sempre com foco em tensão, energia e catarse.</p>
+            <p>A proposta é voltada para pistas que buscam som agressivo, hipnótico e dançante, sem perder identidade e narrativa. Não se trata de tocar faixas soltas, mas de conduzir experiências. O objetivo é simples e direto: deixar a pista em estado bruto, a mente leve e o corpo em movimento.</p>
+          </div>
+        </div>
+        <dl class="ficha mono">
+          <div><dt>Base</dt><dd>São Paulo, BR</dd></div>
+          <div><dt>Som</dt><dd>Techno · Hard Groove · Hard Techno</dd></div>
+          <div><dt>Desde</dt><dd>2025</dd></div>
+        </dl>
+        <button type="button" class="btn" data-copiar="#release">Copiar release <span aria-hidden="true">⧉</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · conceito I -->
+  <section class="conceito conceito-1" aria-label="Conceito I">
+    <div class="c1-cabeca">
+      <p class="mono rotulo">(Conceito I)</p>
+      <blockquote class="c1-frase">
+        <p>Não se trata de tocar faixas soltas.</p>
+        <p class="dim">Mas de conduzir experiências.</p>
+      </blockquote>
+    </div>
+    <div class="c1-paineis">
+      <div class="c1-painel" data-cx="glitch-slices" data-gatilho="ambos" data-frequencia="80" data-fatias="10" data-forca="4" data-repouso="0.3">
+        <img src="assets/fotos/perfil-pb.webp" alt="NOMUD de perfil, em preto e branco" loading="lazy">
+      </div>
+      <div class="c1-painel" data-cx="glitch-slices" data-gatilho="ambos" data-modo="aleatorio" data-frequencia="90" data-fatias="6" data-forca="5" data-repouso="0.3">
+        <img src="assets/fotos/perfil-pb.webp" alt="" loading="lazy">
+      </div>
+      <div class="c1-painel" data-cx="glitch-slices" data-gatilho="ambos" data-frequencia="70" data-fatias="14" data-forca="3" data-repouso="0.3">
+        <img src="assets/fotos/perfil-pb.webp" alt="" loading="lazy">
+      </div>
+    </div>
+    <div class="c1-rodape mono"><span>Fig. 03</span><span>Sinal / Ruído / Pista</span></div>
+  </section>
+
+  <!-- 05 · soundcloud -->
+  <section class="secao sets" id="sets">
+    <div class="cabeca">
+      <p class="mono rotulo">(03) — SoundCloud</p>
+      <h2 class="titulo" data-revela>Sets</h2>
+      <a class="link-seta mono" href="https://soundcloud.com/nomud-649420934" target="_blank" rel="noopener">Perfil completo ↗</a>
+    </div>
+    <ol class="lista-sets" id="lista-sets">
+      <li class="set aberto" data-track="2425010397">
+        <button type="button" class="set-linha" aria-expanded="true">
+          <span class="mono set-n">003</span>
+          <img src="assets/img/sc-003.webp" alt="" width="64" height="64" loading="lazy">
+          <span class="set-titulo">Numode_003<em>Hypnotic Techno</em></span>
+          <span class="mono set-tag">Hipnótico</span>
+          <span class="set-play" aria-hidden="true"></span>
+        </button>
+        <div class="set-player"></div>
+      </li>
+      <li class="set" data-track="2432187945">
+        <button type="button" class="set-linha" aria-expanded="false">
+          <span class="mono set-n">004</span>
+          <img src="assets/img/sc-004.webp" alt="" width="64" height="64" loading="lazy">
+          <span class="set-titulo">Numode_004<em>Schranz</em></span>
+          <span class="mono set-tag">Schranz</span>
+          <span class="set-play" aria-hidden="true"></span>
+        </button>
+        <div class="set-player"></div>
+      </li>
+      <li class="set" data-track="2444113824">
+        <button type="button" class="set-linha" aria-expanded="false">
+          <span class="mono set-n">005</span>
+          <img src="assets/img/sc-005.webp" alt="" width="64" height="64" loading="lazy">
+          <span class="set-titulo">Nomode_005<em>Bounce</em></span>
+          <span class="mono set-tag">Bounce</span>
+          <span class="set-play" aria-hidden="true"></span>
+        </button>
+        <div class="set-player"></div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 06 · conceito II -->
+  <section class="conceito conceito-2" aria-label="Conceito II">
+    <div class="c2-cabeca">
+      <p class="mono rotulo claro">(Conceito II)</p>
+      <h2 class="c2-frase"><span>Do groove</span> <span>ao extremo.</span> <span class="dim">Do extremo</span> <span class="dim">ao transe.</span></h2>
+    </div>
+    <div class="c2-projetor" data-cx="old-projector" data-colunas="3" data-mono="sim" data-idade="18" data-borda="16" data-intensidade="35" data-inclinar-x="7" data-inclinar-y="-9" data-profundidade="1300" data-proporcao="3 / 4">
+      <figure><img src="assets/fotos/azul-sentado.webp" alt="NOMUD sentado numa cadeira" style="object-position:50% 30%" loading="lazy"><figcaption class="mono">01 — Groove</figcaption></figure>
+      <figure><img src="assets/fotos/cabine-2.webp" alt="NOMUD mixando na cabine" style="object-position:50% 55%" loading="lazy"><figcaption class="mono">02 — Extremo</figcaption></figure>
+      <figure><img src="assets/fotos/pista-vermelha.webp" alt="NOMUD tocando na pista" style="object-position:50% 40%" loading="lazy"><figcaption class="mono">03 — Transe</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 07 · youtube -->
+  <section class="secao videos" id="videos">
+    <div class="cabeca">
+      <p class="mono rotulo">(04) — YouTube</p>
+      <h2 class="titulo" data-revela>Vídeos</h2>
+      <a class="link-seta mono" href="https://www.youtube.com/@NomudMusic" target="_blank" rel="noopener">Canal ↗</a>
+    </div>
+    <div class="grade-videos">
+      <article class="video" data-yt="CiMJdVivbT0">
+        <div class="video-quadro">
+          <div class="video-ht" data-cx="halftone-pro" data-src="assets/img/CiMJdVivbT0.webp" data-alt="Capa do vídeo Nomud @ Beatz Sessions" data-papel="#F4F3F0" data-tinta="#0C0C0D" data-densidade="6" data-contraste="1.3" data-lente-revelar="sim" data-lente-raio="150"></div>
+          <button type="button" class="video-play" data-cx="liquid-glass-button" data-material="frosted" data-tinta="#C9CBCF" data-icone="nenhum" aria-label="Assistir: Nomud @ Beatz Sessions">Assistir ▶</button>
+        </div>
+        <div class="video-info">
+          <span class="mono">01</span>
+          <h3>Beatz Sessions #09<em>Hard Techno · Live DJ set</em></h3>
+        </div>
+      </article>
+      <article class="video" data-yt="mO7pXKQKvYE">
+        <div class="video-quadro">
+          <div class="video-ht" data-cx="halftone-pro" data-src="assets/img/mO7pXKQKvYE.webp" data-alt="Capa do vídeo Numode_002, Schranz set" data-papel="#F4F3F0" data-tinta="#0C0C0D" data-densidade="6" data-contraste="1.3" data-lente-revelar="sim" data-lente-raio="150"></div>
+          <button type="button" class="video-play" data-cx="liquid-glass-button" data-material="frosted" data-tinta="#C9CBCF" data-icone="nenhum" aria-label="Assistir: Numode_002, Schranz set">Assistir ▶</button>
+        </div>
+        <div class="video-info">
+          <span class="mono">02</span>
+          <h3>Numode_002<em>Schranz set</em></h3>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 08 · galeria -->
+  <section class="galeria" id="galeria">
+    <div class="galeria-topo mono">
+      <span>(05) — Galeria</span>
+      <span class="so-desk">Role para abrir</span>
+    </div>
+    <div data-cx="collage-spread" data-velocidade-texto="0.5" data-descer="20" data-abrir="17">
+      <img src="assets/fotos/cinza-oculos.webp" alt="NOMUD ajustando os óculos" style="object-position:50% 25%">
+      <img src="assets/fotos/cabine.webp" alt="NOMUD mixando na cabine" style="object-position:50% 55%">
+      <img src="assets/fotos/azul-em-pe.webp" alt="NOMUD em pé, fundo azul" style="object-position:50% 30%">
+      <img src="assets/fotos/pista-azul.webp" alt="NOMUD com o braço erguido na cabine" style="object-position:50% 30%">
+      <img src="assets/fotos/cinza-mao.webp" alt="NOMUD com a mão no rosto" style="object-position:50% 30%">
+      <div data-texto class="galeria-texto">
+        <h2 class="galeria-titulo">Fotos</h2>
+        <p>Retratos de estúdio e registros de pista. Arquivos em alta, logo e release no presskit.</p>
+        <a class="btn" href="https://drive.google.com/drive/folders/1c2xplgw3c_LgJ6uPTHwQgzd3XHgtfzp7?usp=sharing" target="_blank" rel="noopener">Presskit · fotos em alta ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 · conceito III -->
+  <section class="conceito conceito-3" aria-label="Conceito III">
+    <div class="c3-texto">
+      <p class="mono rotulo">(Conceito III)</p>
+      <h2 class="c3-frase">Pista em<br>estado<br>bruto.</h2>
+      <p class="c3-sub">A mente leve e o corpo em movimento.</p>
+    </div>
+    <a class="c3-foto" href="#booking" data-cx="zoom-out-image" data-imagem="assets/fotos/sentado-pb.webp" data-alt="NOMUD sentado numa cadeira, em preto e branco" data-selo="Fazer booking ↘" data-raio="2" data-posicao="50% 35%" data-duracao="0.8"></a>
+  </section>
+
+  <!-- 10 · palcos -->
+  <section class="secao palcos" id="palcos">
+    <div class="cabeca">
+      <p class="mono rotulo">(06) — Palcos</p>
+      <h2 class="titulo" data-revela>Onde já tocou</h2>
+    </div>
+    <ul class="lista-palcos">
+      <li><span class="mono">01</span><strong data-fit>PAKTO</strong></li>
+      <li><span class="mono">02</span><strong data-fit>BUNNKER</strong></li>
+      <li><span class="mono">03</span><strong data-fit>BEATZ</strong></li>
+    </ul>
+  </section>
+
+  <!-- 11 · redes -->
+  <section class="secao redes" id="redes">
+    <div class="cabeca">
+      <p class="mono rotulo">(07) — Redes sociais</p>
+      <h2 class="titulo" data-revela>Siga</h2>
+    </div>
+    <div class="redes-grade">
+      <ul class="lista-redes">
+        <li><a href="https://www.instagram.com/nomud.music" target="_blank" rel="noopener"><span class="mono">IG</span><strong>Instagram</strong><em>@nomud.music</em><span class="seta" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://soundcloud.com/nomud-649420934" target="_blank" rel="noopener"><span class="mono">SC</span><strong>SoundCloud</strong><em>/nomud</em><span class="seta" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.youtube.com/@NomudMusic" target="_blank" rel="noopener"><span class="mono">YT</span><strong>YouTube</strong><em>@NomudMusic</em><span class="seta" aria-hidden="true">↗</span></a></li>
+        <li><a href="https://drive.google.com/drive/folders/1c2xplgw3c_LgJ6uPTHwQgzd3XHgtfzp7?usp=sharing" target="_blank" rel="noopener"><span class="mono">PK</span><strong>Presskit</strong><em>Fotos em alta e logo</em><span class="seta" aria-hidden="true">↗</span></a></li>
+      </ul>
+      <div class="redes-ascii" aria-hidden="true">
+        <div data-cx="ascii-hero" data-imagem="assets/img/recorte-pe.png" data-escura="#0C0C0D" data-clara="#F4F3F0" data-cor-simbolos="#0C0C0D" data-simbolos="# = + / { } × % ░ ▒ 0 1" data-quantidade="30" data-celula="4" data-espera="0.8"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 12 · booking (rodapé) -->
+<footer class="rodape" id="booking">
+  <div class="rodape-topo mono">
+    <span>(08) — Booking</span>
+    <span class="so-desk">Datas, line-ups e propostas</span>
+    <a href="#topo" class="link-seta">Topo ↑</a>
+  </div>
+  <div class="rodape-foto" data-cx="pixel-tear" data-imagem="assets/fotos/rodape-a-pb.webp" data-revelar="assets/fotos/rodape-b-pb.webp" data-alt="NOMUD em preto e branco; passe o cursor para desfazer a foto" data-pixel="16" data-pincel="90" data-cura="4"></div>
+  <p class="rodape-dica mono"><span>Fig. 04</span><span>Passe o cursor</span></p>
+  <h2 class="rodape-titulo" data-fit data-revela>Booking</h2>
+  <hr class="rodape-fio">
+  <div class="rodape-grade">
+    <p class="rodape-chamada">Tem uma pista pedindo som agressivo, hipnótico e dançante? Fale direto com o NOMUD.</p>
+    <div class="rodape-contato">
+      <a class="rodape-email" href="mailto:nomud.musik@gmail.com">nomud.musik@gmail.com</a>
+      <a class="rodape-tel" href="https://wa.me/5511995475943?text=Ol%C3%A1%2C%20NOMUD!%20Vi%20seu%20m%C3%ADdia%20kit%20e%20quero%20falar%20sobre%20uma%20data." target="_blank" rel="noopener">+55 11 99547-5943</a>
+      <div class="rodape-botoes">
+        <a href="https://wa.me/5511995475943?text=Ol%C3%A1%2C%20NOMUD!%20Vi%20seu%20m%C3%ADdia%20kit%20e%20quero%20falar%20sobre%20uma%20data." target="_blank" rel="noopener" class="btn claro">WhatsApp ↗</a>
+        <a href="mailto:nomud.musik@gmail.com" data-cx="liquid-glass-button" data-superficie="escuro" data-material="frosted" data-tinta="#8A8D93" data-icone="diagonal">E-mail</a>
+      </div>
+    </div>
+  </div>
+  <div class="rodape-base">
+    <img src="assets/logo-branca.png" alt="NOMUD" width="150" height="50" loading="lazy">
+    <nav class="mono" aria-label="Redes">
+      <a href="https://www.instagram.com/nomud.music" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://soundcloud.com/nomud-649420934" target="_blank" rel="noopener">SoundCloud</a>
+      <a href="https://www.youtube.com/@NomudMusic" target="_blank" rel="noopener">YouTube</a>
+    </nav>
+    <button type="button" class="mono link-print" onclick="window.print()">Salvar mídia kit em PDF</button>
+    <span class="mono">© 2026 NOMUD · Thomas Dumont</span>
+  </div>
+</footer>
+
+<div class="aviso mono" id="aviso" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+<script src="assets/cx/grain-overlay.js"></script>
+<script src="assets/cx/blurred-scope.js"></script>
+<script src="assets/cx/character-image-reveal.js"></script>
+<script src="assets/cx/dithering-hover.js"></script>
+<script src="assets/cx/glitch-slices.js"></script>
+<script src="assets/cx/old-projector.js"></script>
+<script src="assets/cx/halftone-pro.js"></script>
+<script src="assets/cx/collage-spread.js"></script>
+<script src="assets/cx/zoom-out-image.js"></script>
+<script src="assets/cx/ascii-hero.js"></script>
+<script src="assets/cx/pixel-tear.js"></script>
+<script src="assets/cx/liquid-glass-button.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+/* Character Image Reveal */
+.cx-character-image-reveal { --cx-cir-tam: .82em; --cx-cir-dx: 0px; --cx-cir-dy: 0px; }
+.cx-cir-palavra { display: inline-block; white-space: nowrap; }
+.cx-cir-letra { position: relative; display: inline-block; white-space: pre; }
+.cx-cir-car { transition: opacity .2s ease; }
+.cx-cir-img {
+  position: absolute; top: 50%; left: 50%; width: var(--cx-cir-tam); height: var(--cx-cir-tam); object-fit: cover; border-radius: 4px;
+  transform: translate(calc(-50% + var(--cx-cir-dx)), calc(-50% + var(--cx-cir-dy))) scale(.6); opacity: 0; pointer-events: none; z-index: 10;
+  transition: opacity .2s ease, transform .25s cubic-bezier(.2, .7, .1, 1); max-width: none;
+}
+.cx-cir-on .cx-cir-car { opacity: 0; }
+.cx-cir-on .cx-cir-img { opacity: 1; transform: translate(calc(-50% + var(--cx-cir-dx)), calc(-50% + var(--cx-cir-dy))) scale(1); }

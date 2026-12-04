@@ -1,0 +1,11 @@
+/* Blurred Scope · cx-blurred-scope */
+.cx-blurred-scope { position: relative; overflow: hidden; width: 100%; min-height: 240px; cursor: grab; touch-action: none; user-select: none; border-radius: var(--raio); background: #000; }
+.cx-blurred-scope.is-arrastando { cursor: grabbing; }
+.cx-blurred-scope img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.cx-bs-fundo { filter: blur(var(--cx-bs-blur, 14px)); transform: scale(1.06); }
+.cx-bs-nitida { clip-path: circle(70px at 50% 50%); }
+.cx-bs-aro {
+  position: absolute; left: 0; top: 0; width: var(--cx-bs-lente, 140px); height: var(--cx-bs-lente, 140px); border-radius: 50%;
+  border: 1px solid var(--cx-bs-aro, rgba(255,255,255,.65)); box-shadow: 0 6px 18px var(--cx-bs-sombra, rgba(0,0,0,.2)); outline: none;
+}
+.cx-bs-aro:focus-visible { box-shadow: 0 0 0 3px var(--acento), 0 6px 18px var(--cx-bs-sombra, rgba(0,0,0,.2)); }

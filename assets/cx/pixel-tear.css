@@ -1,0 +1,3 @@
+/* Pixel Tear */
+.cx-pixel-tear { position: relative; overflow: hidden; touch-action: pan-y; cursor: crosshair; min-height: 200px; }
+.cx-pixel-tear canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }

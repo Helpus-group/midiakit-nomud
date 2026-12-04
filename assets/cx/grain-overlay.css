@@ -1,0 +1,9 @@
+/* Grain Overlay · cx-grain-overlay
+   Granulado de filme em canvas, piscando a poucos quadros por segundo, por cima do conteúdo. */
+.cx-grain-overlay { position: absolute; inset: 0; z-index: 90; pointer-events: none; overflow: hidden; }
+.cx-grain-overlay.is-fixo { position: fixed; z-index: 95; }
+.cx-go-grao, .cx-go-linhas, .cx-go-vinheta { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cx-go-grao { image-rendering: pixelated; opacity: var(--cx-go-op, .15); mix-blend-mode: var(--cx-go-mistura, overlay); transition: opacity .4s ease; }
+.cx-grain-overlay.is-hover .cx-go-grao { opacity: 0; }
+.cx-go-pai:hover > .cx-grain-overlay.is-hover .cx-go-grao { opacity: var(--cx-go-op, .15); }
+@media print { .cx-grain-overlay { display: none; } }

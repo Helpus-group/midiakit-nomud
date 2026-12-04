@@ -1,0 +1,8 @@
+/* Glitch Slices */
+.cx-glitch-slices { position: relative; overflow: hidden; }
+.cx-glitch-slices > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cx-gs-camada { position: absolute; inset: 0; pointer-events: none; opacity: 0; overflow: hidden; }
+.cx-gs-camada img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; max-width: none; }
+.cx-glitch-slices.cx-gs-on .cx-gs-camada { opacity: 1; }
+.cx-glitch-slices.cx-gs-on > img { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .cx-gs-camada { display: none; } }

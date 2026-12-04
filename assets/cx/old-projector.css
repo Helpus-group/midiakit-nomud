@@ -1,0 +1,29 @@
+/* Old Projector */
+.cx-old-projector { --cx-op-colunas: 3; --cx-op-gap: clamp(14px, 2.4vw, 32px); position: relative; }
+.cx-op-palco {
+  display: grid; grid-template-columns: repeat(var(--cx-op-colunas), minmax(0, 1fr)); gap: var(--cx-op-gap); align-items: center;
+  transform: var(--cx-op-transform, none); transform-style: preserve-3d;
+}
+.cx-op-item { margin: 0; display: flex; flex-direction: column; min-width: 0; }
+.cx-op-quadro { position: relative; width: 100%; aspect-ratio: 4 / 3; will-change: filter; }
+.cx-op-clip {
+  position: absolute; inset: 0; overflow: hidden;
+  box-shadow: inset 0 0 24px rgba(255,255,255,.08), inset 0 0 8px rgba(0,0,0,.16);
+  -webkit-mask-image: var(--cx-op-mascara, none); mask-image: var(--cx-op-mascara, none);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.cx-op-midia { position: absolute; inset: 0; will-change: transform; }
+.cx-op-midia img, .cx-op-midia video { width: 100%; height: 100%; object-fit: cover; display: block; max-width: none; }
+.cx-op-grao { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: overlay; pointer-events: none; image-rendering: pixelated; }
+.cx-op-textura {
+  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+  background-image: repeating-linear-gradient(115deg, rgba(255,255,255,.5) 0 1px, transparent 1px 3px), repeating-linear-gradient(25deg, rgba(0,0,0,.5) 0 1px, transparent 1px 3px);
+}
+.cx-op-vinheta { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,.9) 100%); }
+.cx-op-riscos { position: absolute; inset: 0; pointer-events: none; }
+.cx-op-riscos i { position: absolute; top: 0; width: 1px; height: 100%; background: rgba(255,255,255,.85); mix-blend-mode: screen; opacity: 0; }
+.cx-op-rasgo { position: absolute; left: 0; width: 100%; pointer-events: none; mix-blend-mode: difference; background: rgba(255,255,255,.6); opacity: 0; }
+.cx-op-item figcaption { margin-top: 10px; font-size: 13px; line-height: 1.4; opacity: .8; }
+@media (max-width: 700px) {
+  .cx-op-palco { grid-template-columns: repeat(var(--cx-op-colunas-celular, 1), minmax(0, 1fr)); transform: none; }
+}
