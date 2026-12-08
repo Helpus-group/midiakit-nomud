@@ -179,7 +179,7 @@
   $$("[data-copiar]").forEach(function (b) {
     b.addEventListener("click", function () {
       var alvo = $(b.getAttribute("data-copiar"));
-      var texto = $$("p", alvo).map(function (p) { return p.textContent.replace(/\s+/g, " ").trim(); }).join("\n\n");
+      var texto = $$("p", alvo).filter(function (p) { return p.offsetParent; }).map(function (p) { return p.textContent.replace(/\s+/g, " ").trim(); }).join("\n\n");
       function planoB() { window.prompt("Copie o release:", texto); }
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(texto).then(function () { avisar("Release copiado"); }, planoB);

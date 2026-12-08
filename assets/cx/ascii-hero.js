@@ -8,6 +8,9 @@
    Opções: data-escura (#2433e0), data-clara (#eef0ff), data-celula (4 px do pontilhado), data-espera (1.2 s antes da 1ª troca),
            data-troca (1.6 s de cada troca), data-pausa (2.6 s entre trocas), data-pincel (260 px), data-niveis (4 tons da ilustração),
            data-simbolos ("# = + ✦ { } → ◆ × * % ·"; "nao" desliga), data-cor-simbolos (= escura), data-quantidade (90),
+           data-raio (.3 = raio do vórtice em larguras da figura; com PNG sem sobra nas laterais use ~.6), data-altura (.62 da figura),
+           data-giro-rapido / data-giro-lento (rad/s; juntos fazem o giro acelerar e frear em loop), data-ciclo (9 s por volta do loop),
+           data-cor-frente (cor dos símbolos que passam na frente da figura; sem ela, a mesma cor de todos),
            data-alinhar (base | centro), data-alt (descrição), data-gatilho (visivel | evento: espera o evento "cx:iniciar"),
            data-ilustracao (PNG de um desenho no mesmo enquadramento do recorte: vira a camada 2, em duotone; sem ela, o desenho a lápis é gerado). */
 (function () {
@@ -23,6 +26,9 @@
     var cE = rgb(o.escura || "#2433e0"), cC = rgb(o.clara || "#eef0ff"), CEL = Math.max(2, n("celula", 4));
     var ESPERA = n("espera", 1.2), TROCA = Math.max(.3, n("troca", 1.6)), PAUSA = n("pausa", 2.6), PIN = n("pincel", 260), NIV = Math.max(2, n("niveis", 4) | 0);
     var QTD = n("quantidade", 90), BASE = o.alinhar !== "centro", CORS = o.corSimbolos || o.escura || "#2433e0";
+    var RAIO = n("raio", .3), ALT = n("altura", .62), CICLO = Math.max(1, n("ciclo", 9)), VR = n("giroRapido", 0), VL = n("giroLento", VR), CORF = o.corFrente;
+    // ângulo acumulado: integral de uma velocidade que oscila entre VR e VL (começa rápida), sem trancos
+    function giro(t) { return VL * t + (VR - VL) * (t / 2 + CICLO / (4 * Math.PI) * Math.sin(2 * Math.PI * t / CICLO)); }
     var SIMB = o.simbolos === "nao" ? [] : (o.simbolos || "# = + ✦ { } → ◆ × * % ·").split(" ").filter(Boolean);
     if (o.alt) { el.setAttribute("role", "img"); el.setAttribute("aria-label", o.alt); } else el.setAttribute("aria-hidden", "true");
     var tela = document.createElement("canvas"), ctx = tela.getContext("2d"); el.appendChild(tela);
@@ -102,7 +108,7 @@
       simbolos = [];
       for (var q = 0; q < (SIMB.length ? QTD : 0); q++) {
         var grande = Math.random() < .16, braco = q % 3;
-        simbolos.push({ ch: SIMB[q % SIMB.length], h: braco * .33 + Math.random() * .16, vh: .03, a0: braco * 2.094 + (Math.random() - .5) * .55,
+        simbolos.push({ ch: SIMB[q % SIMB.length], h: VR ? (q * .618034) % 1 : braco * .33 + Math.random() * .16, vh: .03, a0: VR ? Math.random() * 6.283 : braco * 2.094 + (Math.random() - .5) * .55,
           r: .88 + Math.random() * .2, va: .62 + Math.random() * .1, tam: grande ? 26 + Math.random() * 16 : 12 + Math.random() * 9 });
       }
       desenhar(performance.now());
@@ -150,24 +156,29 @@
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, tela.width, tela.height);
       if (vis > 0) vortice(t, vis, false);
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(comp, 0, 0);
-      if (vis > 0) vortice(t, vis, true);
+      if (vis > 0) {
+        // sobre a figura, cor da frente; o que sobra para fora dela entra por baixo na cor normal
+        if (CORF) { vortice(t, vis, true, CORF, "source-atop"); vortice(t, vis, true, CORS, "destination-over"); }
+        else vortice(t, vis, true);
+      }
     }
-    function vortice(t, vis, frente) {
+    function vortice(t, vis, frente, cor, modo) {
       if (!simbolos.length) return;
-      ctx.setTransform(d, 0, 0, d, 0, 0); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = CORS;
-      var cx = fx + fw * .52, topo = fy + fh * .2, alt = fh * .62, inc = .35;
+      ctx.setTransform(d, 0, 0, d, 0, 0); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = cor || CORS; ctx.globalCompositeOperation = modo || "source-over";
+      var cx = fx + fw * .52, alt = fh * ALT, topo = fy + fh * (ALT === .62 ? .2 : (1 - ALT) / 2), inc = VR ? .22 : .35;
+      var g = VR ? giro(Math.max(0, t - (tIni || 0) / 1000 - ESPERA)) : 0;
       for (var s = 0; s < simbolos.length; s++) {
         var sy = simbolos[s], h = 1 - ((sy.h + t * sy.vh) % 1);              // sobe devagar e recomeça embaixo
-        var ang = sy.a0 + t * sy.va + h * 3.2, z = Math.sin(ang);           // z > 0: na frente da figura
+        var ang = sy.a0 + (VR ? g * (.94 + sy.va * .09) : t * sy.va) + h * 3.2, z = Math.sin(ang);           // z > 0: na frente da figura
         if ((z >= 0) !== frente) continue;
-        var raio = fw * (.3 + .1 * Math.sin(h * 3.1416)) * sy.r;         // funil: mais largo no meio da altura
+        var raio = Math.min(W / 2 - 14, fw * RAIO * (1 + Math.sin(h * 3.1416) / 3) * sy.r);         // funil: mais largo no meio da altura
         var x = cx + Math.cos(ang) * raio, y = topo + h * alt + z * raio * inc;
         var prof = (z + 1) / 2, esc = .55 + .6 * prof, borda = Math.min(1, Math.min(h, 1 - h) * 7);
         ctx.globalAlpha = vis * borda * (.3 + .7 * prof);
         ctx.font = "700 " + Math.round(sy.tam * esc) + "px ui-monospace, 'Geist Mono', Menlo, monospace";
         ctx.fillText(sy.ch, x, y);
       }
-      ctx.globalAlpha = 1;
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
     }
     function laco(a) { if (!visivel || document.hidden) { rodando = false; return; } desenhar(a); requestAnimationFrame(laco); }
     function ligar() { if (!rodando && visivel) { rodando = true; requestAnimationFrame(laco); } }
